@@ -21,11 +21,12 @@ async function carregarItens() {
         for (let i = 1; i < linhas.length; i++) {
             const col = linhas[i].split(",");
 
-            if (col.length >= 3) {
+            // Só adiciona se tiver pelo menos 3 colunas E o nome (coluna B) não estiver vazio
+            if (col.length >= 3 && col[1] && col[1].trim() !== "") {
                 resultado.push({
-                    id: col[0],
-                    item: col[1],
-                    categoria: col[2],
+                    id: col[0].trim(),
+                    item: col[1].trim(),
+                    categoria: (col[2] || "").trim(),
                 });
             }
         }
